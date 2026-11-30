@@ -1,0 +1,75 @@
+{
+  "sources": [
+    {
+      "authoritative_url": "ssh://jony4.lan/home/jony/advfoam",
+      "resolved_address": "192.168.1.179",
+      "product": "ADVFoam",
+      "version": {
+        "git_branch": "main",
+        "git_commit": "d990b8a17ee0e9fe251646f7d1417644ef5243b4",
+        "declared_compatibility": {
+          "Dakota": "6.19",
+          "Salome": "9.11",
+          "OpenFOAM": "2312"
+        }
+      },
+      "access_mode": "SSH using the preconfigured jony account and key; read-only inspection",
+      "request_scope": {
+        "path": "/home/jony/advfoam",
+        "artifacts": [
+          "outputAll.xlsx",
+          "dakota_tabular.dat",
+          "dakota.rst",
+          "workdir/run.*/results",
+          "workdir/run.*/summary.dat",
+          "workdir/run.*/output.dat"
+        ],
+        "latest_parameter_study": "156 evaluations covering Vship={25,30}, Lambda=0.5..1.7, Bmax={12.5,15,17.5,20,22.5,25}"
+      },
+      "checksums": null,
+      "download_status": "not downloaded; remotely inventoried",
+      "verified_blocker": null,
+      "verified_at": "2026-09-01T22:25:47+02:00"
+    }
+  ],
+  "derived_artifacts": [
+    {
+      "url": "ssh://jony4.lan/home/jony/advfoam/outputAll_Lpale0.375m.xlsx",
+      "source": "ssh://jony4.lan/home/jony/advfoam/outputAll.xlsx",
+      "transformation": "Rescaled ADVFoam quasi-2D results from Lpale=5.61 m to Lpale=0.375 m without rerunning CFD",
+      "parameters": {
+        "old_span_m": 5.61,
+        "new_span_m": 0.375,
+        "linear_scale_factor": 0.0668449197860962,
+        "summary_rows": 905,
+        "source_sheets": 906,
+        "output_sheets": 907
+      },
+      "sha256": "8168932a0cae1bb0b0407b6057cc39649f445d24ff9b6679051dc405a104ad16",
+      "size_bytes": 60926415,
+      "status": "complete and verified",
+      "verified_at": "2026-09-01T22:53:18+02:00"
+    },
+    {
+      "url": "ssh://jony4.lan/home/jony/advfoam/outputAll_Lpale0.375m_ready_to_send.xlsx",
+      "local_path": "/home/jony/advSimilitude/outputAll_Lpale0.375m_ready_to_send.xlsx",
+      "source": "ssh://jony4.lan/home/jony/advfoam/outputAll.xlsx",
+      "transformation": "Six-significant-digit span rescaling from Lpale=5.61 m to Lpale=0.375 m with original XLSX layout and metadata preserved",
+      "parameters": {
+        "old_span_m": 5.61,
+        "new_span_m": 0.375,
+        "linear_scale_factor": 0.0668449197860962,
+        "summary_rows": 905,
+        "sheets": 906,
+        "changed_numeric_cells": 4901480,
+        "zip_members": 915,
+        "nonworksheet_members_byte_identical": 9,
+        "worksheet_structure_identical": 906
+      },
+      "sha256": "f583c6c130ea17b4987a4dad0487edd52f52b869c944b57d778304693f03004f",
+      "size_bytes": 51702819,
+      "status": "complete, verified, and copied to the shared workspace",
+      "verified_at": "2026-09-01T23:15:56+02:00"
+    }
+  ]
+}
